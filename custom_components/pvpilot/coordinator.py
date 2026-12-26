@@ -166,6 +166,18 @@ class Coordinator(DataUpdateCoordinator[Data]):
             zonhoogte=self._zonhoogte(),
         )
 
+    def _verbruik(self, bronnen: dict[str, float | None]) -> float | None:
+        """Wat het huis gebruikt: opwek plus net, min wat de accu in gaat."""
+        p1, productie = bronnen[c.CONF_P1], bronnen[c.CONF_PRODUCTIE]
+        # Geen accu ingesteld telt als 0; een accu zonder meting niet.
+        accu = (
+            bronnen[c.CONF_ACCU_VERMOGEN] if self.conf.get(c.CONF_ACCU_VERMOGEN) else 0
+        )
+        if p1 is None or productie is None or accu is None:
+            return None
+        # De meters lopen niet precies gelijk: nooit onder nul.
+        return round(max(productie + p1 - accu, 0))
+
     # ── Sturen ──
 
     async def _roep(self, domein: str, actie: str, key: str, **data: Any) -> None:
@@ -242,6 +254,13 @@ class Coordinator(DataUpdateCoordinator[Data]):
         await self._meld(probleem if self.schakelaars["sturing"] else None)
         bronnen = {
             key: self._getal(key)
-            for key in (c.CONF_IMPORT, c.CONF_EXPORT, c.CONF_P1, c.CONF_PRODUCTIE)
+            for key in (
+                c.CONF_IMPORT,
+                c.CONF_EXPORT,
+                c.CONF_P1,
+                c.CONF_PRODUCTIE,
+                c.CONF_ACCU_VERMOGEN,
+            )
         }
+        bronnen["verbruik"] = self._verbruik(bronnen)
         return Data(besluit, probleem, bronnen)

@@ -39,7 +39,7 @@ stroomprijs.
 | P1-vermogen (positief = afname) | `sensor.p1_meter_…_actueel_vermogen` | ja |
 | PV-limiet en schakelaar | `number.…_envoy_pv_limit`, `switch.…_envoy_pv_limit_enabled` | ja |
 | Prijzen vooruit | `sensor.accustrategie_prijzen` | nee, zonder dit schakelt hij pas op de wissel |
-| Productie van de panelen | `sensor.envoy_…_current_power_production` | nee |
+| Productie van de panelen | `sensor.envoy_…_current_power_production` | nee, wel nodig voor **Verbruik** in het dashboard |
 | Laadpercentage en vermogen accu (positief = laden) | `sensor.accupilot_laadpercentage`, `sensor.accupilot_vermogen` | nee |
 | Maximaal laadpercentage van de accu | `number.accupilot_maximaal_laadpercentage` | nee, anders geldt **Accu vol vanaf** |
 | Modus van de accu | `select.accupilot_modus` | nee, wel aanbevolen |

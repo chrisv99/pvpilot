@@ -236,3 +236,30 @@ async def test_bronnen_staan_op_eigen_sensoren(hass, freezer):
     assert float(hass.states.get("sensor.pvpilot_netvermogen").state) == 1500
     assert float(hass.states.get("sensor.pvpilot_exportprijs").state) == 0.10
     assert hass.states.get("sensor.pvpilot_productie_panelen").state == "unknown"
+
+
+async def test_verbruik_is_opwek_plus_net_min_accu(hass, freezer):
+    huis = Huis(hass, freezer)
+    entry = await huis.start()
+    co = entry.runtime_data
+
+    def verbruik():
+        return hass.states.get("sensor.pvpilot_verbruik").state
+
+    await huis.tik()
+    assert verbruik() == "unknown"  # zonder productie valt er niets te rekenen
+    co.conf |= {"productie": "sensor.zon", "accu_vermogen": "sensor.accu"}
+    huis.zet("sensor.zon", 300)
+    huis.zet("sensor.p1", -5)
+    huis.zet("sensor.accu", -450)  # ontladen
+    await huis.tik()
+    assert float(verbruik()) == 745
+    huis.zet("sensor.accu", 200)  # laden
+    huis.zet("sensor.p1", 500)
+    await huis.tik()
+    assert float(verbruik()) == 600
+    assert float(hass.states.get("sensor.pvpilot_accuvermogen").state) == 200
+    huis.zet("sensor.accu", "unavailable")
+    await huis.tik()
+    assert verbruik() == "unknown"
+    assert hass.states.get("sensor.pvpilot_accuvermogen").state == "unknown"

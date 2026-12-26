@@ -105,15 +105,38 @@ views:
         extend_to: now
         fill_raw: last
         opacity: 0.3
-      - entity: sensor.pvpilot_netvermogen
-        name: Net, + is afname (W)
-        type: line
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 15min
+      - entity: sensor.pvpilot_verbruik
+        name: Verbruik (W)
+        type: area
         color: '#378ADD'
         yaxis_id: w
         stroke_width: 2
         float_precision: 0
         extend_to: now
         fill_raw: last
+        opacity: 0.3
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 15min
+      - entity: sensor.pvpilot_accuvermogen
+        name: Accu, + is laden (W)
+        type: area
+        color: '#8e5bd0'
+        yaxis_id: w
+        stroke_width: 2
+        float_precision: 0
+        extend_to: now
+        fill_raw: last
+        opacity: 0.3
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 15min
       - entity: sensor.pvpilot_gewenste_limiet
         name: Limiet (%)
         type: line

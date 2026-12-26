@@ -25,6 +25,8 @@ BRONNEN = (
     ("exportprijs", "Exportprijs", "mdi:transmission-tower-export", "€/kWh", lambda d: d.bronnen[c.CONF_EXPORT]),
     ("netvermogen", "Netvermogen", "mdi:transmission-tower", "W", lambda d: d.bronnen[c.CONF_P1]),
     ("productie", "Productie panelen", "mdi:solar-power", "W", lambda d: d.bronnen[c.CONF_PRODUCTIE]),
+    ("verbruik", "Verbruik", "mdi:home-lightning-bolt", "W", lambda d: d.bronnen["verbruik"]),
+    ("accuvermogen", "Accuvermogen", "mdi:home-battery", "W", lambda d: d.bronnen[c.CONF_ACCU_VERMOGEN]),
 )  # fmt: skip
 
 

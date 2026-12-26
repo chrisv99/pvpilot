@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0 (26 december 2026)
+
+- Nieuwe sensor **Verbruik**: wat het huis gebruikt (opwek plus net, min wat de accu in gaat)
+- Nieuwe sensor **Accuvermogen** (positief = laden)
+- De grafiek toont opwek, verbruik en accu als vloeiende vlakken, gemiddeld per 15 minuten
+
 ## 0.2.0 (26 december 2026)
 
 - Stuurt alleen als de zon hoog genoeg staat (**Sturen vanaf zonhoogte**, standaard 5°); 's avonds gaat de begrenzing er zo op tijd af

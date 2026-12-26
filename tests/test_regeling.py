@@ -204,3 +204,24 @@ def test_volle_accu_wordt_in_geen_enkele_modus_vrijgegeven():
         r = Regelaar()
         draai(r, 0, 240, p1=-2150, **w)
         assert draai(r, 270, 600, p1=-200, **w).limiet == 50, modus
+
+
+def test_lage_zon_is_vrij_ook_bij_negatieve_prijzen():
+    b = draai(Regelaar(), 0, 0, import_=-0.01, zonhoogte=4.9)
+    assert (b.stand, b.limiet, b.probleem) == (VRIJ, 100, None)
+
+
+def test_lage_zon_geeft_geen_probleem_als_er_gegevens_ontbreken():
+    assert draai(Regelaar(), 0, 0, export=None, p1=None, zonhoogte=-30).probleem is None
+
+
+def test_zon_hoog_genoeg_stuurt_gewoon():
+    assert draai(Regelaar(), 0, 0, import_=-0.01, zonhoogte=5).stand == UIT
+
+
+def test_avond_haalt_de_begrenzing_eraf():
+    r = Regelaar()
+    draai(r, 0, 240, p1=-2150, zonhoogte=12)
+    assert r.limiet == 50
+    b = draai(r, 270, 270, p1=-2150, zonhoogte=4.5)
+    assert (b.stand, b.limiet) == (VRIJ, 100)

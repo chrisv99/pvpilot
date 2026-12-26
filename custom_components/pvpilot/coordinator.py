@@ -136,6 +136,10 @@ class Coordinator(DataUpdateCoordinator[Data]):
             i.accu_vol = maximum
         return i
 
+    def _zonhoogte(self) -> float | None:
+        zon = self.hass.states.get("sun.sun")
+        return zon.attributes.get("elevation") if zon else None
+
     def _meting(self, i: Instellingen) -> Meting:
         nu = dt_util.utcnow().timestamp()
         imp, exp = self._getal(c.CONF_IMPORT), self._getal(c.CONF_EXPORT)
@@ -159,6 +163,7 @@ class Coordinator(DataUpdateCoordinator[Data]):
             volgt_vraag=vraag,
             snel_laden=modus == "Snel laden",
             productie=self._getal(c.CONF_PRODUCTIE, oud),
+            zonhoogte=self._zonhoogte(),
         )
 
     # ── Sturen ──
@@ -185,14 +190,11 @@ class Coordinator(DataUpdateCoordinator[Data]):
             return "Envoy niet bereikbaar"
         aan = schakelaar.state == "on"
         try:
-            if b.stand == VRIJ:
-                if not aan:
-                    self._afwijking_sinds = None
-                    return None
+            if b.stand == VRIJ and aan:
                 await self._roep("switch", "turn_off", c.CONF_SCHAKELAAR)
             elif round(limiet) != b.limiet:
                 await self._roep("number", "set_value", c.CONF_LIMIET, value=b.limiet)
-            elif not aan:
+            elif not aan and b.stand != VRIJ:
                 await self._roep("switch", "turn_on", c.CONF_SCHAKELAAR)
             else:
                 self._afwijking_sinds = None

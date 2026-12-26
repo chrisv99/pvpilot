@@ -8,7 +8,7 @@ from homeassistant.const import Platform
 
 DOMAIN = "pvpilot"
 NAAM = "PVpilot"
-VERSIE = "0.1.0"
+VERSIE = "0.2.0"
 PLATFORMS = [Platform.NUMBER, Platform.SENSOR, Platform.SWITCH]
 
 # Bronnen (config flow)
@@ -61,6 +61,7 @@ INSTELLINGEN: tuple[Instelling, ...] = (
     Instelling("accu_vol", "Accu vol vanaf", 50, 100, 1, "%", "mdi:battery"),
     Instelling("accu_max_laden", "Maximaal laadvermogen accu", 200, 20000, 50, "W", "mdi:battery-charging-high"),
     Instelling("accu_wachttijd", "Wachttijd als de accu niet meeneemt", 0, 240, 5, "min", "mdi:battery-clock"),
+    Instelling("zonhoogte", "Sturen vanaf zonhoogte", 0, 20, 0.5, "°", "mdi:weather-sunset"),
     Instelling("verouderd", "Gegevens verouderd na", 1, 60, 1, "min", "mdi:clock-alert-outline"),
 )  # fmt: skip
 

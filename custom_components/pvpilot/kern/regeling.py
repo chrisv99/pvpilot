@@ -46,6 +46,7 @@ class Instellingen:
     accu_wachttijd: float = 30  # min
     verouderd: float = 15  # min
     accu_meenemen: bool = True
+    zonhoogte: float = 5  # ° boven de horizon; eronder geen sturing
 
 
 @dataclass
@@ -60,6 +61,7 @@ class Meting:
     volgt_vraag: bool = True  # ontladen gaat terug als er meer zon is
     snel_laden: bool = False  # laadt vast op vol vermogen, ook van het net
     productie: float | None = None  # None = onbekend of verouderd
+    zonhoogte: float | None = None  # None = onbekend: gewoon sturen
 
 
 @dataclass
@@ -96,6 +98,10 @@ class Regelaar:
         if m.snel_laden and not self._snel:
             self._accu_blok = 0.0  # nieuwe situatie: opnieuw proberen
         self._snel = m.snel_laden
+        if m.zonhoogte is not None and m.zonhoogte < i.zonhoogte:
+            # Geen opwek van betekenis. 's Avonds gaat de begrenzing er zo af
+            # terwijl de omvormers nog wakker zijn.
+            return self._vrij("Zon te laag: begrenzing uit")
         if m.export is None or m.import_ is None:
             return self._vrij("Prijzen ontbreken: geen begrenzing", "Prijzen ontbreken")
         if m.import_ < i.grens_import:

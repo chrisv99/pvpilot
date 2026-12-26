@@ -95,8 +95,28 @@ async def test_uit_en_weer_vrij(hass, freezer):
     await huis.tik(2)
     assert huis.opdrachten == [("limiet", 0), ("turn_on", None)]
     huis.prijs(0.1, 0.2)
+    await huis.tik(3)
+    # Eerst de schakelaar uit, dan de schuif terug; daarna niets meer.
+    assert huis.opdrachten[2:] == [("turn_off", None), ("limiet", 100)]
+
+
+async def test_avond_zet_alles_terug_en_de_nacht_stuurt_niet(hass, freezer):
+    huis = Huis(hass, freezer)
+    hass.states.async_set("sun.sun", "above_horizon", {"elevation": 12})
+    entry = await huis.start()
+    huis.prijs(-0.2, -0.1)
+    await sturing(entry, hass)
     await huis.tik(2)
-    assert huis.opdrachten[2:] == [("turn_off", None)]
+    hass.states.async_set("sun.sun", "above_horizon", {"elevation": 4})
+    await huis.tik(10)
+    assert huis.opdrachten == [
+        ("limiet", 0),
+        ("turn_on", None),
+        ("turn_off", None),
+        ("limiet", 100),
+    ]
+    reden = hass.states.get("sensor.pvpilot_reden").state
+    assert reden == "Zon te laag: begrenzing uit"
 
 
 async def test_sturing_uit_geeft_vrij(hass, freezer):
@@ -178,7 +198,7 @@ async def test_formulier(hass):
 async def test_dashboard_noemt_alleen_bestaande_entiteiten(hass, freezer):
     await Huis(hass, freezer).start()
     tekst = Path("custom_components/pvpilot/dashboard.yaml").read_text()
-    genoemd = set(re.findall(r"- ((?:sensor|number|switch)\.pvpilot_\w+)", tekst))
+    genoemd = set(re.findall(r"(?:sensor|number|switch)\.pvpilot_\w+", tekst))
     assert genoemd and not [e for e in genoemd if hass.states.get(e) is None]
 
 

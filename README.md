@@ -9,6 +9,7 @@ stroomprijs.
 
 | Situatie | Panelen |
 |---|---|
+| Zon lager dan 5° (avond, nacht, vroege ochtend) | Vol, er wordt niet gestuurd |
 | Exportprijs op of boven de grens | Vol |
 | Exportprijs onder de grens | Eigen gebruik plus een kleine teruglevering |
 | Importprijs onder de grens | Uit (0%) |
@@ -20,6 +21,7 @@ stroomprijs.
 - Home Assistant 2026.10 of nieuwer
 - de Marketplace (voorheen HACS)
 - Enphase-panelen met de integratie [Enphase Envoy (Installer)](https://github.com/vincentwolsink/home_assistant_enphase_envoy_installer), met `PV Limit`
+- de kaart [echarts-card](https://github.com/tvcsantos/echarts-card) 4 of nieuwer, voor het dashboard
 - een P1-meter en sensoren met de import- en exportprijs in €/kWh
 
 ### Stappen
@@ -48,6 +50,8 @@ Alle grenzen, tijden en vermogens zijn als getal in te stellen.
 
 ## Werking
 
+- PVpilot stuurt alleen als de zon hoger staat dan **Sturen vanaf zonhoogte** (standaard 5°, uit `sun.sun`). Zakt de zon eronder, dan gaat de begrenzing eraf, ook bij negatieve prijzen.
+- Gaat de begrenzing eraf, dan gaat eerst de limietschakelaar uit en daarna de limiet terug naar 100%.
 - Omlaag bijstellen gebeurt hooguit elke 10 minuten, omhoog elke 5 minuten, op het gemiddelde van de laatste 5 minuten.
 - In Nul op de meter en Alleen laden neemt de accu extra zon op: is hij niet vol, dan gaat de begrenzing eraf. Neemt hij niet mee, dan regelt PVpilot terug en wacht het 30 minuten met opnieuw proberen.
 - In Nul op de meter en Alleen ontladen telt wat de accu levert als tekort, zodat de zon dat overneemt.

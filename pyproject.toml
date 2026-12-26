@@ -1,0 +1,16 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+target-version = "py314"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RET"]
+isort.force-sort-within-sections = true
+isort.known-first-party = ["custom_components", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"custom_components/pvpilot/const.py" = ["E501"]
+"custom_components/pvpilot/sensor.py" = ["E501"]

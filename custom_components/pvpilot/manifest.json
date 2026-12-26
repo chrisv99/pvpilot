@@ -1,0 +1,15 @@
+{
+  "domain": "pvpilot",
+  "name": "PVpilot",
+  "codeowners": ["@chrisv99"],
+  "config_flow": true,
+  "dependencies": [],
+  "after_dependencies": ["accupilot", "accustrategie", "enphase_envoy"],
+  "documentation": "https://github.com/chrisv99/pvpilot",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/chrisv99/pvpilot/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

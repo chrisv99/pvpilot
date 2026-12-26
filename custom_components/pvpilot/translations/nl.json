@@ -1,0 +1,49 @@
+{
+  "config": {
+    "abort": {
+      "single_instance_allowed": "PVpilot is al ingesteld."
+    },
+    "step": {
+      "user": {
+        "title": "PVpilot",
+        "data": {
+          "exportprijs": "Exportprijs nu",
+          "importprijs": "Importprijs nu",
+          "p1_vermogen": "P1-vermogen (positief = afname)",
+          "limiet": "PV-limiet van de Envoy (%)",
+          "limiet_schakelaar": "Schakelaar PV-limiet",
+          "prijslijst": "Prijzen vooruit (bijv. sensor.accustrategie_prijzen)",
+          "productie": "Productie van de panelen",
+          "accu_soc": "Laadpercentage van de accu",
+          "accu_vermogen": "Accuvermogen (positief = laden)",
+          "meldingsdienst": "Meldingsdienst (bijv. notify.mobile_app_telefoon)",
+          "accu_modus": "Modus van de accu",
+          "accu_opdracht": "Lopende opdracht van de accu",
+          "accu_maximum": "Maximaal laadpercentage van de accu"
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PVpilot",
+        "data": {
+          "exportprijs": "Exportprijs nu",
+          "importprijs": "Importprijs nu",
+          "p1_vermogen": "P1-vermogen (positief = afname)",
+          "limiet": "PV-limiet van de Envoy (%)",
+          "limiet_schakelaar": "Schakelaar PV-limiet",
+          "prijslijst": "Prijzen vooruit (bijv. sensor.accustrategie_prijzen)",
+          "productie": "Productie van de panelen",
+          "accu_soc": "Laadpercentage van de accu",
+          "accu_vermogen": "Accuvermogen (positief = laden)",
+          "meldingsdienst": "Meldingsdienst (bijv. notify.mobile_app_telefoon)",
+          "accu_modus": "Modus van de accu",
+          "accu_opdracht": "Lopende opdracht van de accu",
+          "accu_maximum": "Maximaal laadpercentage van de accu"
+        }
+      }
+    }
+  }
+}

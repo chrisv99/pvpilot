@@ -1,0 +1,55 @@
+title: PVpilot
+views:
+  - title: PVpilot
+    path: pvpilot
+    icon: mdi:solar-power
+    cards:
+      - type: entities
+        title: Status
+        entities:
+          - switch.pvpilot_sturing
+          - sensor.pvpilot_stand
+          - sensor.pvpilot_reden
+          - sensor.pvpilot_gewenste_limiet
+          - sensor.pvpilot_probleem
+      - type: entities
+        title: Nu
+        entities:
+          - sensor.pvpilot_importprijs
+          - sensor.pvpilot_exportprijs
+          - sensor.pvpilot_netvermogen
+          - sensor.pvpilot_productie_panelen
+      - type: history-graph
+        title: Vermogen (24 uur)
+        hours_to_show: 24
+        entities:
+          - sensor.pvpilot_netvermogen
+          - sensor.pvpilot_productie_panelen
+      - type: history-graph
+        title: Limiet (24 uur)
+        hours_to_show: 24
+        entities:
+          - sensor.pvpilot_gewenste_limiet
+      - type: entities
+        title: Prijzen en regeling
+        entities:
+          - number.pvpilot_begrenzen_onder_exportprijs
+          - number.pvpilot_zon_uit_onder_importprijs
+          - number.pvpilot_doel_teruglevering
+          - number.pvpilot_interval_omlaag
+          - number.pvpilot_interval_omhoog
+          - number.pvpilot_periode_voor_het_gemiddelde
+          - number.pvpilot_vooruit_schakelen
+          - number.pvpilot_kleinste_aanpassing
+          - number.pvpilot_laagste_limiet_bij_eigen_gebruik
+          - number.pvpilot_hoogste_limiet_bij_eigen_gebruik
+          - number.pvpilot_vermogen_panelen_bij_100
+      - type: entities
+        title: Accu en meldingen
+        entities:
+          - switch.pvpilot_accu_meenemen
+          - number.pvpilot_accu_vol_vanaf
+          - number.pvpilot_maximaal_laadvermogen_accu
+          - number.pvpilot_wachttijd_als_de_accu_niet_meeneemt
+          - number.pvpilot_gegevens_verouderd_na
+          - switch.pvpilot_melding_bij_problemen

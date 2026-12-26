@@ -23,16 +23,70 @@ views:
     - type: tile
       entity: sensor.pvpilot_stand
       name: Stand
+      color: green
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_stand
+        state: 'Vrij'
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.pvpilot_stand
+      name: Stand
+      color: orange
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_stand
+        state: 'Eigen gebruik'
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.pvpilot_stand
+      name: Stand
+      color: red
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_stand
+        state: 'Uit'
       grid_options:
         columns: 6
     - type: tile
       entity: sensor.pvpilot_gewenste_limiet
       name: Gewenste limiet
+      color: green
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_gewenste_limiet
+        state: '100'
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.pvpilot_gewenste_limiet
+      name: Gewenste limiet
+      color: orange
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_gewenste_limiet
+        state_not: '100'
       grid_options:
         columns: 6
     - type: tile
       entity: sensor.pvpilot_probleem
       name: Probleem
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_probleem
+        state: 'Geen'
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.pvpilot_probleem
+      name: Probleem
+      color: red
+      visibility:
+      - condition: state
+        entity: sensor.pvpilot_probleem
+        state_not: 'Geen'
       grid_options:
         columns: 6
     - type: tile
@@ -48,21 +102,41 @@ views:
     - type: tile
       entity: sensor.pvpilot_importprijs
       name: Importprijs
+      color: red
       grid_options:
         columns: 6
     - type: tile
       entity: sensor.pvpilot_exportprijs
       name: Exportprijs
+      color: green
       grid_options:
         columns: 6
     - type: tile
       entity: sensor.pvpilot_netvermogen
       name: Netvermogen (+ is afname)
+      color: green
+      visibility:
+      - condition: numeric_state
+        entity: sensor.pvpilot_netvermogen
+        below: 0
+      grid_options:
+        columns: 6
+    - type: tile
+      entity: sensor.pvpilot_netvermogen
+      name: Netvermogen (+ is afname)
+      color: blue
+      visibility:
+      - condition: not
+        conditions:
+        - condition: numeric_state
+          entity: sensor.pvpilot_netvermogen
+          below: 0
       grid_options:
         columns: 6
     - type: tile
       entity: sensor.pvpilot_productie_panelen
       name: Productie panelen
+      color: amber
       grid_options:
         columns: 6
   - type: grid

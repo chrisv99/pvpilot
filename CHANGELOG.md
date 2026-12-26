@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.1 (26 december 2026)
+
+- Gekleurde tegels in het dashboard
+
 ## 0.3.0 (26 december 2026)
 
 - Nieuwe sensor **Verbruik**: wat het huis gebruikt (opwek plus net, min wat de accu in gaat)

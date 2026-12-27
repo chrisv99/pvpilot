@@ -8,7 +8,7 @@ from homeassistant.const import Platform
 
 DOMAIN = "pvpilot"
 NAAM = "PVpilot"
-VERSIE = "0.3.1"
+VERSIE = "0.3.2"
 PLATFORMS = [Platform.NUMBER, Platform.SENSOR, Platform.SWITCH]
 
 # Bronnen (config flow)

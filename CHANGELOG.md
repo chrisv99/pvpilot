@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 (27 december 2026)
+
+- De productie staat alleen in de grafiek als de panelen iets leveren
+
 ## 0.3.1 (26 december 2026)
 
 - Gekleurde tegels in het dashboard

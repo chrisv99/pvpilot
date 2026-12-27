@@ -176,13 +176,15 @@ views:
         yaxis_id: w
         stroke_width: 2
         float_precision: 0
-        extend_to: now
-        fill_raw: last
+        transform: 'return x > 0 ? x : null;'
+        extend_to: false
+        fill_raw: 'null'
         opacity: 0.3
         curve: smooth
         group_by:
           func: avg
           duration: 15min
+          fill: 'null'
       - entity: sensor.pvpilot_verbruik
         name: Verbruik (W)
         type: area

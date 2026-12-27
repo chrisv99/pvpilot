@@ -223,6 +223,89 @@ views:
         extend_to: now
         fill_raw: last
         curve: stepline
+    - type: heading
+      heading: Afgelopen week
+      icon: mdi:calendar-week
+    - type: custom:echarts-card
+      layout: classic
+      graph_span: 7d
+      span:
+        end: day
+      update_interval: 10min
+      height: 360
+      grid_options:
+        columns: full
+        rows: auto
+      header:
+        show: false
+      now:
+        show: false
+      yaxis:
+      - id: w
+        decimals: 0
+      - id: pct
+        decimals: 0
+        min: 0
+        max: 100
+        opposite: true
+      series:
+      - entity: sensor.pvpilot_productie_panelen
+        name: Productie (W)
+        type: area
+        color: '#ffb300'
+        yaxis_id: w
+        stroke_width: 2
+        float_precision: 0
+        transform: 'return x > 0 ? x : null;'
+        extend_to: false
+        fill_raw: 'null'
+        opacity: 0.3
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 1h
+          fill: 'null'
+      - entity: sensor.pvpilot_verbruik
+        name: Verbruik (W)
+        type: area
+        color: '#378ADD'
+        yaxis_id: w
+        stroke_width: 2
+        float_precision: 0
+        extend_to: now
+        fill_raw: last
+        opacity: 0.3
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 1h
+      - entity: sensor.pvpilot_accuvermogen
+        name: Accu, + is laden (W)
+        type: area
+        color: '#8e5bd0'
+        yaxis_id: w
+        stroke_width: 2
+        float_precision: 0
+        extend_to: now
+        fill_raw: last
+        opacity: 0.3
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 1h
+      - entity: sensor.pvpilot_gewenste_limiet
+        name: Limiet (%)
+        type: line
+        color: '#01a180'
+        yaxis_id: pct
+        stroke_width: 2
+        float_precision: 0
+        extend_to: now
+        fill_raw: last
+        curve: smooth
+        group_by:
+          func: avg
+          duration: 1h
 - title: Instellingen
   path: instellingen
   icon: mdi:cog

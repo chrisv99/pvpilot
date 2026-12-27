@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 (27 december 2026)
+
+- Tweede grafiek in het dashboard: de afgelopen week, gemiddeld per uur
+
 ## 0.3.2 (27 december 2026)
 
 - De productie staat alleen in de grafiek als de panelen iets leveren
